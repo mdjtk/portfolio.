@@ -1,0 +1,39 @@
+---
+title: "Building a Real-Time GitHub Activity Feed"
+date: "2026-03-28"
+tags: ["Next.js", "API", "GitHub"]
+excerpt: "How I built a live contribution heatmap and commit ticker for my portfolio — no third-party services needed."
+---
+
+# Building a Real-Time GitHub Activity Feed
+
+In this post, I'll show you how to build a real-time GitHub activity feed using the GitHub GraphQL API and Next.js.
+
+## Why build it yourself?
+
+While there are many widgets out there, building it yourself gives you:
+- Complete design control
+- No extra dependencies
+- Better performance
+
+```typescript
+const query = `
+  query($username: String!) {
+    user(login: $username) {
+      contributionsCollection {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+```
+
+Stay tuned for the full walkthrough!
